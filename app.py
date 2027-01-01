@@ -59,17 +59,19 @@ if positions:
                         "Valor investido (USD)": round(v["cost"], 2)} for k, v in positions.items()])
     st.dataframe(df, use_container_width=True, hide_index=True)
 else:
-    st.info("Ainda não há posições. Registre um aporte e execute um ciclo de simulação.")
+            st.info("Ainda não há posições. Registre um aporte e execute um ciclo de simulação.")
 
 left, right = st.columns(2)
+
 with left:
     st.subheader("Ordens simuladas")
     orders = get_orders()
-    st.dataframe(pd.DataFrame(orders), use_container_width=True, hide_index=True) if orders else st.caption("Nenhuma ordem.")
+    st.dataframe(pd.DataFrame(orders), use_container_width=True)
+
 with right:
     st.subheader("Dividendos")
     dividends = get_dividends()
-    st.dataframe(pd.DataFrame(dividends), use_container_width=True, hide_index=True) if dividends else st.caption("Nenhum dividendo registrado.")
+    st.dataframe(pd.DataFrame(dividends), use_container_width=True)
 
 st.divider()
 st.caption("Aviso: simulação educacional. Não representa desempenho futuro. Paper trading da corretora também pode não simular dividendos; nesta versão os dividendos só aparecem quando forem lançados manualmente.")
